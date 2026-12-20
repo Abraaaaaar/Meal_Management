@@ -195,8 +195,8 @@ mealmanagement/
 
 ### 1. Clone & Install Dependencies
 ```bash
-git clone https://github.com/Abraaaaaar/mealmanagement.git
-cd mealmanagement
+git clone https://github.com/Abraaaaaar/Meal_Management.git
+cd Meal_Management
 pnpm install
 ```
 
