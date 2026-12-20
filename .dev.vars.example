@@ -1,0 +1,18 @@
+# Public origin of the deployed application (no trailing slash)
+APP_ORIGIN=https://mealmanagement.online
+
+# Google OAuth 2.0 Web Client credentials (scopes: openid, email, profile)
+GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+
+# High-entropy secret used for HMAC invite hashing and household-bound AES-GCM invite encryption
+# Generate with: openssl rand -hex 32
+INVITE_CODE_SECRET=replace-with-a-64-char-random-hex-secret
+
+# Comma-separated allowlist of exact Google emails granted /super-admin access (max 10; blank denies all)
+SUPER_ADMIN_EMAILS=admin@example.com
+
+# Optional: Read-only Cloudflare GraphQL Analytics monitoring in /super-admin
+# Requires a scoped Custom API Token with Account Analytics:Read + Zone Analytics:Read
+CLOUDFLARE_API_TOKEN=
+CLOUDFLARE_ZONE_ID=

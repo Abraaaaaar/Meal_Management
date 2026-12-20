@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+const code=ts.transpileModule(readFileSync('lib/meal-rate.ts','utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
+const {previousMonth,finalRate,compareRates,rateTrajectory}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+assert.equal(previousMonth('2026-01'),'2025-12');assert.equal(previousMonth('2026-10'),'2026-09');
+assert.equal(finalRate(null),null);
+const ledger={period:{month:'2026-10',closed:null},expenses:[{date:'2026-10-01',amount:10000},{date:'2026-10-03',amount:5000}],meals:[{date:'2026-10-02',lunch:1,dinner:1},{date:'2026-10-03',lunch:1,dinner:0}]};
+assert.equal(finalRate(ledger),50);
+assert.deepEqual(rateTrajectory(ledger,'2026-10-04').map(p=>p.rate),[null,50,50,50]);
+assert.equal(rateTrajectory(ledger,'2026-10-01').length,3); // include already recorded entries, matching the card
+assert.equal(rateTrajectory({...ledger,period:{...ledger.period,closed:'closed'}},'2026-10-04').length,31);
+assert.equal(rateTrajectory({period:{month:'2024-02',closed:'closed'},expenses:[],meals:[]},'2026-10-04').length,29);
+assert.equal(finalRate({...ledger,meals:[]}),null);
+assert.equal(finalRate({...ledger,expenses:[]}),0);
+assert.equal(compareRates(null,50),null);assert.equal(compareRates(50,null),null);
+assert.equal(compareRates(60,50).direction,'up');assert.equal(compareRates(60,50).percent,20);
+assert.equal(compareRates(35,50).difference,-15);assert.equal(compareRates(35,50).percent,-30);
+assert.equal(compareRates(50,50).direction,'same');assert.equal(compareRates(10,0).percent,null);
+assert.equal(compareRates(0,50).percent,-100);
+console.log('PASS: calendar boundaries, cumulative trajectories, missing and zero data, trend direction and percentages.');

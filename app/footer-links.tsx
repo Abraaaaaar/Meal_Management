@@ -1,0 +1,4 @@
+'use client';
+import {useState} from 'react';
+import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
+export default function FooterLinks(){const [open,setOpen]=useState(false);return <><nav className="policy-links" aria-label="Support and policies"><a href="/privacy">Privacy Policy</a><span aria-hidden="true">·</span><a href="mailto:support.mealmanagement@gmail.com">Support</a><span aria-hidden="true">·</span><button className="footer-credit-link" onClick={()=>setOpen(true)}>Credits</button><span aria-hidden="true">·</span><a href="/terms">Terms of Service</a></nav><Dialog open={open} onOpenChange={setOpen}><DialogContent className="modal"><DialogTitle>Credits</DialogTitle><DialogDescription>Made with 💙 by Abrar Labib</DialogDescription></DialogContent></Dialog></>;}
